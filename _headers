@@ -1,2 +1,4 @@
 /images/*
   Cache-Control: public, max-age=0, must-revalidate
+/2026/images/*
+  Cache-Control: public, max-age=0, must-revalidate
