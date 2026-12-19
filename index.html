@@ -78,14 +78,14 @@ footer a{text-decoration:underline}
 <div class="card"><div class="eyebrow" style="color:var(--soft)">2028</div><div class="big">Same platform.<br>Whole city.</div><p>Same things I ran on, for all of Oceanside this time.</p></div>
 </div>
 </div>
-<section class="band" id="race2026"><div class="w two"><div><div class="eyebrow green">Everything stays up</div><h2 style="margin-top:10px">The 2026 Race</h2><p>The whole 2026 campaign moves over to this site. Nothing gets hidden because I lost.</p><a class="pill" style="margin-top:22px" href="2026/index.html">See the 2026 Race</a></div>
-<div class="trio"><a class="mini" href="2026/index.html#results"><div class="eyebrow green">Results</div><b>How District 2 voted</b><p>The vote count for the District 2 seat.</p></a><a class="mini" href="2026/index.html#transparency"><div class="eyebrow green">Money</div><b>Who funded the race</b><p>Every candidate's contributions, side by side.</p></a><a class="mini" href="2026/index.html#issues"><div class="eyebrow green">Platform</div><b>What I ran on</b><p>All 14 positions, as written.</p></a></div></div></section>
+<section class="band" id="race2026"><div class="w two"><div><div class="eyebrow green">Everything stays up</div><h2 style="margin-top:10px">The 2026 Race</h2><p>The whole 2026 campaign moves over to this site. Nothing gets hidden because I lost.</p><a class='pill' href='/2026/' style='margin-top:22px'>See the 2026 Race</a></div>
+<div class="trio"><a class='mini' href='/2026/#results'><div class="eyebrow green">Results</div><b>How District 2 voted</b><p>The vote count for the District 2 seat.</p></a><a class='mini' href='/2026/#transparency'><div class="eyebrow green">Money</div><b>Who funded the race</b><p>Every candidate's contributions, side by side.</p></a><a class='mini' href='/2026/#issues'><div class="eyebrow green">Platform</div><b>What I ran on</b><p>All 14 positions, as written.</p></a></div></div></section>
 <section class="w sec" id="stand"><h2>What I Stand For</h2>
 <div class="rows">
 <div class="row"><div class="eyebrow">City Hall</div><div class="chips"><span class="chip">No New Taxes</span><span class="chip">Reachable Mayor</span><span class="chip">Cancel Flock Cameras</span></div></div>
 <div class="row"><div class="eyebrow">Neighborhoods</div><div class="chips"><span class="chip">Fix Roads &amp; Sidewalks</span><span class="chip">Clean Up Our Parks</span><span class="chip">Support Fire &amp; Police</span><span class="chip">Help the Unhoused</span><span class="chip">Protect Mobile Homes</span><span class="chip">Improve Our Schools</span></div></div>
 <div class="row"><div class="eyebrow">Land &amp; Economy</div><div class="chips"><span class="chip">Smart Development</span><span class="chip">Save Our Farmland</span><span class="chip">Promote Agritourism</span><span class="chip">Boost the Local Economy</span></div></div>
-</div><p class="more">Each one is spelled out on the <a href="2026/index.html#issues">2026 platform page</a>.</p></section>
+</div><p class="more">Each one is spelled out on the <a href='/2026/#issues'>2026 platform page</a>.</p></section>
 <section class="w sec" id="why"><div class="fam"><img src="images/ricky-family.jpg" alt="Ricky James with his wife and son"><div><div class="eyebrow green">Why I'm running</div><h2 style="margin-top:10px">Man in the Arena</h2><p>Even though I did not win my first time around and with only 6 months of campaigning, I have been asked to keep going.</p><p>This is not an ego thing. This is just standing up for the residents of Oceanside who want to have a different option to vote for.</p><p>I will always stand behind the values that I believe are morally and ethically correct. I want to make myself available to give back to my community if called upon.</p><p style="font-weight:700;color:var(--ink)">— Ricky James</p></div></div></section>
 <section class="w sec" id="pledge"><div class="eyebrow green">Carried over from 2026</div><h2 style="margin-top:10px">My Pledge</h2>
 <div class="pl">
@@ -94,7 +94,16 @@ footer a{text-decoration:underline}
 <div class="mini"><b>No new flags</b><p>The American flag unites all of us. That's the one we fly.</p></div>
 </div></section>
 <section class="stay" id="stay"><div class="w"><h2>Stay in touch.</h2><p>No donations yet. Leave your name and I'll keep you posted between now and 2028.</p>
-<form name="stay-in-touch" method="POST" data-netlify="true" netlify-honeypot="company" action="#stay"><input type="hidden" name="form-name" value="stay-in-touch"><input class="hp" name="company" tabindex="-1" autocomplete="off"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email" required><button class="pill" type="submit">Add My Name</button></form></div></section>
+<form id="stayForm" name="stay-in-touch" method="POST" action="#stay"><input class="hp" name="company" tabindex="-1" autocomplete="off"><input name="name" placeholder="Your name" required><input name="email" type="email" placeholder="Email" required><button class="pill" type="submit">Add My Name</button></form><p id="stayMsg" style="display:none;color:#fff;font-weight:700;margin-top:18px"></p></div></section>
+<script>
+(function(){var f=document.getElementById('stayForm'),m=document.getElementById('stayMsg');if(!f)return;
+f.addEventListener('submit',function(e){e.preventDefault();
+if(f.company.value){f.style.display='none';m.textContent="Thank you. You're on the list.";m.style.display='block';return;}
+var b=f.querySelector('button');b.disabled=true;b.textContent='Adding...';
+fetch('https://uxndhthkurkdfdlpbulr.supabase.co/rest/v1/campaign_signups',{method:'POST',headers:{'apikey':'sb_publishable_SrYha-g5RykJEOY5nP0hfw_lreAxGLK','Authorization':'Bearer sb_publishable_SrYha-g5RykJEOY5nP0hfw_lreAxGLK','Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({site:'oceanside2028.com',name:f.name.value.trim().slice(0,120),email:f.email.value.trim().slice(0,200)})})
+.then(function(r){if(!r.ok)throw 0;f.style.display='none';m.textContent="Thank you. You're on the list. I'll keep you posted.";m.style.display='block';})
+.catch(function(){b.disabled=false;b.textContent='Add My Name';m.textContent='Something went wrong. Please try again, or email ricky@oceanside2028.com.';m.style.display='block';});});})();
+</script>
 </main>
 <footer class="w"><span><a href="mailto:ricky@oceanside2028.com">ricky@oceanside2028.com</a> &nbsp;·&nbsp; <a href="tel:+17602122185">760.212.2185</a></span><span>Paid for by Ricky James. Not accepting contributions at this time.</span></footer>
 </body></html>
