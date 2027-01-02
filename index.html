@@ -56,6 +56,8 @@ a.mini:hover{border-color:var(--ink)}
 .fam p{color:var(--soft);margin-top:16px;font-size:18px}
 .pl{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
 .pl .mini{background:var(--bg2);border:0}
+.lead{color:var(--soft);font-size:18px;margin-top:16px;max-width:640px}
+.do .mini{background:#fff;border:2px solid var(--ink);padding:24px}.do .mini b{font-size:22px;margin:0 0 6px}.do .mini b:after{content:" \2192"}.do .mini p{font-size:16px}.do a.mini:hover,.do a:focus-visible{background:var(--lime)}.do .mini:hover p{color:var(--ink)}
 .stay{background:var(--ink);color:#fff;margin-top:76px;padding:64px 0}
 .stay h2{color:#fff}.stay p{color:#c9cbd1;margin:14px 0 24px;max-width:640px}
 form{display:flex;gap:12px;flex-wrap:wrap;max-width:760px}
@@ -66,7 +68,7 @@ footer a{text-decoration:underline}
 .note{background:#fff7c2;border:1px dashed #b89b00;border-radius:8px;padding:2px 8px;font-size:12.5px;color:#5c4d00;font-weight:600}
 @media(max-width:860px){nav .l a:not(.pill){display:none}.hero,.cards,.two,.trio,.fam,.pl{grid-template-columns:1fr}.hero img{max-width:300px}.row{grid-template-columns:1fr}.band{padding:54px 0}}
 </style></head><body>
-<header><nav class="w"><a class="brand" href="#top" aria-label="Ricky James, Mayor 2028"><span class="lgo"><span>Ricky</span><span class="m"><i class="y2">'2</i><i class="y8">8</i></span><span>James</span><span></span><span class="r2"><span class="f4">4</span><span>MAYOR</span></span></span></a><div class="l"><a href="#why">Why I'm Running</a><a href="#stand">What I Stand For</a><a href="#race2026">The 2026 Race</a><a href="#pledge">My Pledge</a><a class="pill" href="#stay">Stay in Touch</a></div></nav></header>
+<header><nav class="w"><a class="brand" href="#top" aria-label="Ricky James, Mayor 2028"><span class="lgo"><span>Ricky</span><span class="m"><i class="y2">'2</i><i class="y8">8</i></span><span>James</span><span></span><span class="r2"><span class="f4">4</span><span>MAYOR</span></span></span></a><div class="l"><a href="#why">Why I'm Running</a><a href="#do">What You Can Do</a><a href="#stand">What I Stand For</a><a href="#race2026">The 2026 Race</a><a href="#pledge">My Pledge</a><a class="pill" href="#stay">Stay in Touch</a></div></nav></header>
 <main id="top">
 <div class="w">
 <div class="hero"><div><div class="eyebrow">Oceanside</div>
@@ -78,6 +80,15 @@ footer a{text-decoration:underline}
 <div class="card"><div class="eyebrow" style="color:var(--soft)">2028</div><div class="big">Same platform.<br>Whole city.</div><p>Same things I ran on, for all of Oceanside this time.</p></div>
 </div>
 </div>
+<section class="w sec" id="do"><div class="eyebrow green">Nothing to download</div><h2 style="margin-top:10px">What You Can Do Here</h2><p class="lead">It all works right here, on your phone or computer. You only sign in to send something.</p>
+<div class="pl do">
+<a class='mini' href='https://app.oceanside2028.com/council'><b>Council Votes</b><p>What they decided, how each member voted, and a link to the City's record.</p></a>
+<a class='mini' href='https://app.oceanside2028.com/tracker'><b>Neighborhood Fixes</b><p>What neighbors reported, what's fixed, and what's still waiting.</p></a>
+<a class='mini' href='https://app.oceanside2028.com/report'><b>Report a Problem</b><p>Potholes, sidewalks, landscaping, graffiti and litter.</p></a>
+<a class='mini' href='https://app.oceanside2028.com/ask'><b>Ask Me a Question</b><p>Ask me something, and read my answers.</p></a>
+<a class='mini' href='https://app.oceanside2028.com/promises'><b>My Promises</b><p>What I said I'd do, and where each one stands.</p></a>
+<a class='mini' href='https://app.oceanside2028.com/messages'><b>Message Me</b><p>It goes straight to me. Nobody else sees it.</p></a>
+</div></section>
 <section class="band" id="race2026"><div class="w two"><div><div class="eyebrow green">Everything stays up</div><h2 style="margin-top:10px">The 2026 Race</h2><p>The whole 2026 campaign moves over to this site. Nothing gets hidden because I lost.</p><a class='pill' href='/2026/' style='margin-top:22px'>See the 2026 Race</a></div>
 <div class="trio"><a class='mini' href='/2026/#results'><div class="eyebrow green">Results</div><b>How District 2 voted</b><p>The vote count for the District 2 seat.</p></a><a class='mini' href='/2026/#transparency'><div class="eyebrow green">Money</div><b>Who funded the race</b><p>Every candidate's contributions, side by side.</p></a><a class='mini' href='/2026/#issues'><div class="eyebrow green">Platform</div><b>What I ran on</b><p>All 14 positions, as written.</p></a></div></div></section>
 <section class="w sec" id="stand"><h2>What I Stand For</h2>
